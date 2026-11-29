@@ -11,12 +11,19 @@ Organised by Code Variant
 ## Project Information
 
  Game Title - FALSECAST — The Forecast Is Fake. The Consequences Are Real.
+ 
  Team Name - GAME ALCHEMIST  
+ 
  Team Size - 1 
+ 
  Team Leader - LAVANYA.P.S 
+ 
  GitHub Username - https://github.com/Lavender-princess-77 
+ 
  Hackathon - Out of Bounds – Web Game Development Hackathon 
+ 
  Development Round - Round 2 – 29 November 2026 
+ 
  Live Game - https://falsecast-final.vercel.app/ 
  
 ---
