@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+@keyframes weatherRainFall {
+  0% {
+    transform: translate3d(6vw, -14vh, 0) rotate(14deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-10vw, 112vh, 0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherRainSplash {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherFogDrift {
+  0% {
+    transform: translate3d(-28%, 0, 0) scale(0.96);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(120%, -3%, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherWindStreak {
+  0% {
+    transform: translate3d(-22vw, 2vh, 0) scaleX(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(118vw, -4vh, 0) scaleX(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherLeafBlow {
+  0% {
+    transform: translate3d(-12vw, 0vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(52vw, -5vh, 0) rotate(195deg);
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(116vw, 4vh, 0) rotate(390deg);
+    opacity: 0;
+  }
+}
+
+@keyframes weatherSunMote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(12px, -16px, 0) scale(1.18);
+    opacity: 0.65;
+  }
+}
+
+.weather-rain-drop {
+  animation-name: weatherRainFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.weather-rain-splash {
+  animation-name: weatherRainSplash;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.weather-fog-bank {
+  animation-name: weatherFogDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.weather-wind-streak {
+  animation-name: weatherWindStreak;
+  animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.weather-leaf {
+  animation-name: weatherLeafBlow;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.weather-sun-mote {
+  animation-name: weatherSunMote;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.weather-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .weather-rain-drop,
+  .weather-rain-splash,
+  .weather-fog-bank,
+  .weather-wind-streak,
+  .weather-leaf,
+  .weather-sun-mote {
+    animation: none !important;
+  }
+}
